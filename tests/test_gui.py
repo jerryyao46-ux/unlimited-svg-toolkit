@@ -1,7 +1,8 @@
 """Headless-ish GUI regression tests: no downloads, network or user assets."""
 from __future__ import annotations
 
-import queue
+import gc
+import subprocess
 import sys
 import tempfile
 import threading
@@ -10,6 +11,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import pytest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -18,20 +20,65 @@ from ai_svg import gui  # noqa: E402
 
 
 class GUIFixtureTest(unittest.TestCase):
+    # Each case is executed by the pytest wrapper below in a fresh process.
+    # This matches the shipped app's one-Tk-per-process lifetime and avoids
+    # Windows Tcl interpreter teardown/reinitialization between GUI cases.
+    __test__ = False
+
     def setUp(self):
+        # Tk objects are thread-affine. The previous fixture owns reference
+        # cycles (widgets, callbacks, StringVars and ImageTk photos); collect
+        # them on the main thread, never incidentally in a worker or Tk_Init.
+        self.assertIs(threading.current_thread(), threading.main_thread())
+        gc.collect()
         self.temp = tempfile.TemporaryDirectory(prefix="svg-gui-test-")
         self.addCleanup(self.temp.cleanup)
         try:
             self.app = gui.UnlimitedSVGApp(auto_scan=False)
         except gui.tk.TclError as exc:
-            self.skipTest(f"Tk display unavailable; use xvfb-run on Linux: {exc}")
+            text = str(exc).lower()
+            if sys.platform.startswith("linux") and (
+                "no display name and no $display" in text
+                or "couldn't connect to display" in text
+                or "could not connect to display" in text
+            ):
+                self.skipTest(f"Linux display unavailable; use xvfb-run: {exc}")
+            # In particular, tcl_findLibrary/Tk_Init errors on Windows must
+            # fail visibly. Retrying or skipping would hide real regressions.
+            raise
+        self.addCleanup(self._close)
         self.app.withdraw()
         self.app.update()
-        self.addCleanup(self._close)
 
     def _close(self):
-        if not self.app._destroyed:
-            self.app.destroy()
+        app = self.app
+        try:
+            # A queue completion event can precede Thread.run returning. Join
+            # before releasing the app/mocks, including when a test failed
+            # while its fixture worker was still waiting for cancellation.
+            app.cancel_event.set()
+            if app.worker is not None:
+                app.worker.join(timeout=5)
+                self.assertFalse(app.worker.is_alive(), "GUI fixture worker did not stop")
+        finally:
+            # Tcl variable traces hold Python callbacks outside Python's GC
+            # graph. source_var's bound _source_changed callback keeps the
+            # entire app/interpreter alive even after root.destroy().
+            variables = [value for value in vars(app).values() if isinstance(value, gui.tk.Variable)]
+            for variable in variables:
+                for modes, command in variable.trace_info():
+                    variable.trace_remove(modes, command)
+            variables.clear()
+            variable = None
+            if not app._destroyed:
+                app.destroy()
+            app._photos.clear()
+            app._images.clear()
+            # unittest/pytest may keep the TestCase alive after cleanup, so
+            # destroy alone is insufficient: release its entire Tk graph.
+            self.app = None
+            del app
+            gc.collect()
 
     def wait(self, predicate, timeout=5):
         deadline = time.monotonic() + timeout
@@ -250,6 +297,24 @@ class GUIFixtureTest(unittest.TestCase):
             self.app._on_close()
             self.wait(lambda: self.app._destroyed)
             self.assertTrue(self.app.cancel_event.is_set())
+
+
+@pytest.mark.parametrize("method", sorted(name for name in vars(GUIFixtureTest) if name.startswith("test_")))
+def test_gui_isolated(method):
+    completed = subprocess.run(
+        [sys.executable, "-m", "unittest", f"tests.test_gui.GUIFixtureTest.{method}", "-v"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=30,
+    )
+    output = completed.stdout + completed.stderr
+    assert completed.returncode == 0, output
+    if "skipped=1" in output:
+        # Preserve a real Linux/no-display skip in the parent test report.
+        pytest.skip(output.strip())
 
 
 if __name__ == "__main__":
