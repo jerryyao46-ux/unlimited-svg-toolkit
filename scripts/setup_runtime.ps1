@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$AssetRoot = "",
     [ValidateSet("modelscope", "hf", "hf-mirror")]
     [string]$Source = "modelscope",

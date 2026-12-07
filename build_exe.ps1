@@ -13,14 +13,14 @@ New-Item -ItemType Directory -Force -Path $BuildRoot, $DistDir | Out-Null
 
 if (-not (Test-Path -LiteralPath $VenvPython)) {
     python -m venv $VenvDir
-    if ($LASTEXITCODE -ne 0) { throw "创建打包虚拟环境失败" }
+    if ($LASTEXITCODE -ne 0) { throw "Failed to create build virtual environment" }
 }
 
 if (-not $SkipInstall) {
     & $VenvPython -m pip install --upgrade pip
-    if ($LASTEXITCODE -ne 0) { throw "升级 pip 失败" }
+    if ($LASTEXITCODE -ne 0) { throw "Failed to upgrade pip" }
     & $VenvPython -m pip install -r (Join-Path $ReleaseRoot "requirements-dev.txt")
-    if ($LASTEXITCODE -ne 0) { throw "安装打包依赖失败" }
+    if ($LASTEXITCODE -ne 0) { throw "Failed to install build dependencies" }
 }
 
 & $VenvPython -m PyInstaller `
@@ -33,8 +33,8 @@ if (-not $SkipInstall) {
     --collect-submodules ai_svg `
     (Join-Path $ReleaseRoot "run_ai_svg.py")
 
-if ($LASTEXITCODE -ne 0) { throw "PyInstaller 打包失败" }
+if ($LASTEXITCODE -ne 0) { throw "PyInstaller build failed" }
 
 $exe = Join-Path $DistDir "UnlimitedSVG.exe"
-if (-not (Test-Path -LiteralPath $exe)) { throw "未生成 EXE: $exe" }
+if (-not (Test-Path -LiteralPath $exe)) { throw "EXE was not generated: $exe" }
 Write-Host "[DONE] $exe" -ForegroundColor Green
