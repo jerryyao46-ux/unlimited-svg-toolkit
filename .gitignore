@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+build/
+dist/
+exe_test/
+runtime/
+mechanism_assets/
+unlimited_svg_config.json
+*.spec

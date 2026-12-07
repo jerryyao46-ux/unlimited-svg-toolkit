@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unlimited-svg-toolkit"
+version = "1.0.0"
+description = "Portable AI image-to-SVG toolkit powered by Baidu Unlimited-SVG"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "jerryyao46-ux"}]
+dependencies = [
+  "Pillow>=10.0",
+  "PyMuPDF>=1.24",
+]
+
+[project.scripts]
+unlimited-svg = "ai_svg.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ai_svg*"]
+
+[tool.setuptools.package-data]
+ai_svg = ["palettes/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

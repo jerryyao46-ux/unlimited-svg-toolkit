@@ -1,0 +1,37 @@
+{
+  "validated_on": "2026-12-07",
+  "backend": "hf",
+  "mode": "diagram",
+  "temperature": 0.0,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "unit_tests": "6 passed",
+  "input": "sample/input.png",
+  "output": "sample/output.svg",
+  "comparison": "sample/comparison.png",
+  "metrics": {
+    "valid_xml": true,
+    "viewBox": "0.00 182.50 1024.00 658.50",
+    "crop_applied": true,
+    "repaired_truncated_xml": false,
+    "path_count": 4,
+    "shape_count": 6,
+    "text_count": 15,
+    "group_count": 9,
+    "size_kb": 4.91
+  },
+  "palette_test": {
+    "palette": "P01",
+    "remapped_colors": 9
+  },
+  "exe_test": {
+    "standalone_directory": true,
+    "soft_runtime_path": "runtime/Unlimited-SVG junction",
+    "doctor_ok": true,
+    "palette_applied": "P01",
+    "palette_remapped_count": 9,
+    "mechanism_asset_exported": true,
+    "comparison_rendered": true,
+    "valid_xml": true
+  },
+  "visual_review": "Title, four workflow cards, arrows, subtitles, and validation panel were preserved as editable vector/text elements."
+}

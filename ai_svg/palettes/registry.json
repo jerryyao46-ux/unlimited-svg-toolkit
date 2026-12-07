@@ -1,0 +1,4367 @@
+{
+  "schema_version": "2.0",
+  "updated_on": "2026-12-05",
+  "default_palette": "P01",
+  "default_clear_palette": "C01",
+  "default_bio_palette": "rmb.paper_real",
+  "description": "全仓统一视觉与配色单一真值源（SSOT）。在此新增或修改配色后，运行 `python hub.py sync palettes` 即可一键编译同步至生信分析、流程图、视觉审美参考库、机制图绘制与 Meta 分析五大 Harness 及总门户。",
+  "palettes": [
+    {
+      "id": "P01",
+      "bio_id": "rmb.paper_real",
+      "name": "人民币·真实数据奶白版",
+      "family": "rmb",
+      "category_code": "G",
+      "group": "G类 · 生信联动·人民币已认可",
+      "style": "奶白温润、克制凝练、默认认可。",
+      "use": "与生信分析主图统一视觉的标书技术路线图、论文总览图（默认首选）。",
+      "status_code": "approved",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#466E8A",
+        "#B65F6A",
+        "#427B6A",
+        "#AF8953",
+        "#7C6C96",
+        "#818A58",
+        "#50888E",
+        "#8E6F55"
+      ],
+      "diverging": [
+        "#466E8A",
+        "#F0E9D9",
+        "#B65F6A"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#466E8A",
+        "positive_or_case": "#B65F6A",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "01_已认可/rmb.paper_real/palette.json",
+      "bio_mplstyle": "04_reuse/rmb.paper_real.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#CDD6DB"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E4E9EA"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E0E8E3"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F0EADF"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#EBD6D6"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FDFDFB"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#345366"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#674C58"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P02",
+      "bio_id": "rmb.blue_red",
+      "name": "人民币·蓝红",
+      "family": "rmb",
+      "category_code": "G",
+      "group": "G类 · 生信联动·人民币已认可",
+      "style": "稳重均衡、经典票面感、学术正统。",
+      "use": "国自然主技术路线、多组学整合研究框架。",
+      "status_code": "approved",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#466E8A",
+        "#B65F6A",
+        "#427B6A",
+        "#AF8953",
+        "#7C6C96",
+        "#818A58",
+        "#50888E",
+        "#8E6F55"
+      ],
+      "diverging": [
+        "#466E8A",
+        "#8EAABD",
+        "#EEEDE6",
+        "#D5A0A6",
+        "#B65F6A"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#466E8A",
+        "positive_or_case": "#B65F6A",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "01_已认可/rmb.blue_red/palette.json",
+      "bio_mplstyle": "04_reuse/rmb.blue_red.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C2CDD5"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E1E8EC"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E1EAE7"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F2ECE3"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E2CCCF"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F6F8F9"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#4B5C6A"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#72575E"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P03",
+      "bio_id": "rmb.jade_violet",
+      "name": "人民币·青紫",
+      "family": "rmb",
+      "category_code": "G",
+      "group": "G类 · 生信联动·人民币已认可",
+      "style": "清雅沉静、玉青紫韵、层次分明。",
+      "use": "单细胞/空间转录组流程、肿瘤微环境与免疫研究。",
+      "status_code": "approved",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#427B6A",
+        "#7C6C96",
+        "#AF8953",
+        "#B65F6A",
+        "#466E8A",
+        "#818A58",
+        "#8E6F55",
+        "#50888E"
+      ],
+      "diverging": [
+        "#7C6C96",
+        "#A79BB9",
+        "#EEEDE6",
+        "#D4B788",
+        "#AF8953"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#427B6A",
+        "positive_or_case": "#7C6C96",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "01_已认可/rmb.jade_violet/palette.json",
+      "bio_mplstyle": "04_reuse/rmb.jade_violet.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C1D1CC"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E1EAE7"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F2ECE3"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F3E5E7"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#D3CFDA"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F6F8F8"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#49615E"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#5D5C6E"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P04",
+      "bio_id": "rmb.blue_ochre",
+      "name": "人民币·蓝赭",
+      "family": "rmb",
+      "category_code": "G",
+      "group": "G类 · 生信联动·人民币已认可",
+      "style": "理性厚重、冷暖克制、大项目质感。",
+      "use": "临床队列 + 机制验证双线研究、转化医学技术路线。",
+      "status_code": "approved",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#466E8A",
+        "#AF8953",
+        "#818A58",
+        "#7C6C96",
+        "#B65F6A",
+        "#427B6A",
+        "#50888E",
+        "#8E6F55"
+      ],
+      "diverging": [
+        "#466E8A",
+        "#8EAABD",
+        "#EEEDE6",
+        "#D4B788",
+        "#AF8953"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#466E8A",
+        "positive_or_case": "#AF8953",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "01_已认可/rmb.blue_ochre/palette.json",
+      "bio_mplstyle": "04_reuse/rmb.blue_ochre.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C2CDD5"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E1E8EC"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#EBECE4"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#EAE7EE"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E1D7C9"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F6F8F9"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#4B5C6A"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#6F6656"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P05",
+      "bio_id": "rmb.rose_jade",
+      "name": "人民币·朱绿",
+      "family": "rmb",
+      "category_code": "G",
+      "group": "G类 · 生信联动·人民币已认可",
+      "style": "温润醒目、朱砂映翠、主次鲜明。",
+      "use": "核心假说验证、表型筛选与药物干预路径。",
+      "status_code": "approved",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#B65F6A",
+        "#427B6A",
+        "#AF8953",
+        "#7C6C96",
+        "#466E8A",
+        "#818A58",
+        "#50888E",
+        "#8E6F55"
+      ],
+      "diverging": [
+        "#427B6A",
+        "#8EAD9E",
+        "#EEEDE6",
+        "#D5A0A6",
+        "#B65F6A"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#B65F6A",
+        "positive_or_case": "#427B6A",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "01_已认可/rmb.rose_jade/palette.json",
+      "bio_mplstyle": "04_reuse/rmb.rose_jade.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#E1C9CC"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#F3E5E7"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F2ECE3"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#EAE7EE"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#C4D3CF"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FBF7F8"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#72575E"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#49615E"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P06",
+      "bio_id": "new.mineral",
+      "name": "敦煌矿彩",
+      "family": "new.mineral",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "温雅矿石感、东方韵味、高辨识度。",
+      "use": "多组学机制探索、交叉学科技术路线图。",
+      "status_code": "candidate_new",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#3F647F",
+        "#AE6257",
+        "#4D7C70",
+        "#B98746",
+        "#85739D",
+        "#8B8A57",
+        "#5C9298",
+        "#92786B"
+      ],
+      "diverging": [
+        "#3F647F",
+        "#9DACB2",
+        "#F1EBE0",
+        "#D2ABA0",
+        "#AE6257"
+      ],
+      "sequential": [
+        "#D6D9CE",
+        "#8DA89C",
+        "#4D7C70",
+        "#3F6660"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#3F647F",
+        "positive_or_case": "#AE6257",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/new.mineral/palette.json",
+      "bio_mplstyle": "04_reuse/new.mineral.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C0CAD2"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E0E6EB"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E3EAE8"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F4ECE1"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E0CDCA"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F5F7F9"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#485966"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#6F5858"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P07",
+      "bio_id": "new.porcelain",
+      "name": "宋瓷丹砂",
+      "family": "new.porcelain",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "素雅瓷青、温润丹砂、清贵高级。",
+      "use": "医学临床/基础双轨框架、高质量综述流程图。",
+      "status_code": "candidate_new",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#527F7C",
+        "#B66863",
+        "#B29350",
+        "#4E6E89",
+        "#8C6A82",
+        "#82885A",
+        "#777C9A",
+        "#A67D60"
+      ],
+      "diverging": [
+        "#527F7C",
+        "#A5BAB4",
+        "#EFEFE6",
+        "#D4B0A8",
+        "#B66863"
+      ],
+      "sequential": [
+        "#D5DDD7",
+        "#90ABA7",
+        "#527F7C",
+        "#426868"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#527F7C",
+        "positive_or_case": "#B66863",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/new.porcelain/palette.json",
+      "bio_mplstyle": "04_reuse/new.porcelain.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C5D2D1"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E3EBEA"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F3EEE3"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#E3E8EC"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E2CECD"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F6F9F8"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#4F6265"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#725A5C"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P08",
+      "bio_id": "new.navy_copper",
+      "name": "海军铜金",
+      "family": "new.navy_copper",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "硬朗理性、蓝铜质感、科技稳重。",
+      "use": "AI/生信算法流程、影像组学、工程医工交叉路线。",
+      "status_code": "candidate_new",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#3F6083",
+        "#B47A4E",
+        "#568677",
+        "#A56373",
+        "#796C98",
+        "#919260",
+        "#518B99",
+        "#967563"
+      ],
+      "diverging": [
+        "#3F6083",
+        "#9DAAB6",
+        "#F1ECE3",
+        "#D4B69D",
+        "#B47A4E"
+      ],
+      "sequential": [
+        "#D4D5D5",
+        "#8597A9",
+        "#3F6083",
+        "#36536C"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#3F6083",
+        "positive_or_case": "#B47A4E",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/new.navy_copper/palette.json",
+      "bio_mplstyle": "04_reuse/new.navy_copper.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C0C9D3"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E0E6EB"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E4ECE9"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F1E6E9"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E2D3C7"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F5F7F9"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#485867"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#716154"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P09",
+      "bio_id": "new.turquoise_plum",
+      "name": "松石葡紫",
+      "family": "new.turquoise_plum",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "清冽雅致、松石紫韵、现代科研。",
+      "use": "单细胞多组学、神经与免疫交叉研究。",
+      "status_code": "candidate_new",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#347F87",
+        "#875D8A",
+        "#BA9650",
+        "#B76B73",
+        "#5679A0",
+        "#778751",
+        "#AC7C60",
+        "#757F89"
+      ],
+      "diverging": [
+        "#347F87",
+        "#96BABB",
+        "#EDEFE9",
+        "#BDAABC",
+        "#875D8A"
+      ],
+      "sequential": [
+        "#CEDDDC",
+        "#7CABAF",
+        "#347F87",
+        "#2E686F"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#347F87",
+        "positive_or_case": "#875D8A",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/new.turquoise_plum/palette.json",
+      "bio_mplstyle": "04_reuse/new.turquoise_plum.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#BDD2D4"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#DFEBEC"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F4EEE3"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F3E7E9"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#D6CBD7"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F5F9F9"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#446268"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#61566A"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P10",
+      "bio_id": "new.ochre_indigo",
+      "name": "赭金靛紫",
+      "family": "new.ochre_indigo",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "明度均衡、古雅端庄、文理兼融。",
+      "use": "中医药现代化、代谢组学、多阶段横带分层路线。",
+      "status_code": "candidate_new",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#A27C39",
+        "#62658F",
+        "#497F76",
+        "#B16967",
+        "#4E7993",
+        "#89915B",
+        "#92718A",
+        "#A27E68"
+      ],
+      "diverging": [
+        "#A27C39",
+        "#CCB893",
+        "#F1EDE2",
+        "#AEADBB",
+        "#62658F"
+      ],
+      "sequential": [
+        "#D9D7D6",
+        "#9A9BB0",
+        "#62658F",
+        "#4C5774"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#A27C39",
+        "positive_or_case": "#62658F",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/new.ochre_indigo/palette.json",
+      "bio_mplstyle": "04_reuse/new.ochre_indigo.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#DCD1BE"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#F0EADF"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E2EBE9"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F3E7E7"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#CDCDD8"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FAF8F5"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#6B614D"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#54596B"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P11",
+      "bio_id": "new.rose_olive",
+      "name": "灰玫瑰橄榄",
+      "family": "new.rose_olive",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "低饱和复古、植物灰调、温柔克制。",
+      "use": "微生态/植物代谢、护理与人文医学、质性研究框架。",
+      "status_code": "candidate_new",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#A56178",
+        "#7F8A53",
+        "#527F91",
+        "#B18B55",
+        "#786795",
+        "#5C8D82",
+        "#AA7663",
+        "#718494"
+      ],
+      "diverging": [
+        "#A56178",
+        "#CDABB1",
+        "#F0ECE4",
+        "#BBBEA0",
+        "#7F8A53"
+      ],
+      "sequential": [
+        "#DCDCCE",
+        "#ABB08D",
+        "#7F8A53",
+        "#5F6F4D"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#A56178",
+        "positive_or_case": "#7F8A53",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/new.rose_olive/palette.json",
+      "bio_mplstyle": "04_reuse/new.rose_olive.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#DCC9D0"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#F1E6E9"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E3EBED"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F3ECE4"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#D4D7C9"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FAF7F8"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#6C5863"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#5E6656"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P12",
+      "bio_id": "new.azurite_gamboge",
+      "name": "花青藤黄",
+      "family": "new.azurite_gamboge",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "书画雅韵、花青明快、结构利落。",
+      "use": "假设扇出四问图、时间轴造模流程、多分支技术路线。",
+      "status_code": "candidate_new",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#445F8C",
+        "#B29743",
+        "#488370",
+        "#B96F60",
+        "#866C94",
+        "#739252",
+        "#4B8F99",
+        "#9A7962"
+      ],
+      "diverging": [
+        "#445F8C",
+        "#9FABBB",
+        "#F0EEE4",
+        "#D3C598",
+        "#B29743"
+      ],
+      "sequential": [
+        "#D4D7D7",
+        "#8897AF",
+        "#445F8C",
+        "#395372"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#445F8C",
+        "positive_or_case": "#B29743",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/new.azurite_gamboge/palette.json",
+      "bio_mplstyle": "04_reuse/new.azurite_gamboge.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C1C9D5"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E1E5ED"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E2EBE8"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F4E8E6"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E1DAC4"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F6F7F9"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#4A576A"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#706B51"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P13",
+      "bio_id": "new.bronze_lilac",
+      "name": "青铜丁香",
+      "family": "new.bronze_lilac",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "古铜灰绿、丁香柔紫、沉静耐看。",
+      "use": "长期随访队列、多工作包横带分层、细胞/动物实验总览。",
+      "status_code": "candidate_new",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#657781",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A6B2B0",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#657D64",
+        "#9576A5",
+        "#4C7B95",
+        "#B18A4B",
+        "#B16C78",
+        "#548C87",
+        "#8B8D59",
+        "#A17C69"
+      ],
+      "diverging": [
+        "#657D64",
+        "#AEB9A8",
+        "#EEEEE5",
+        "#C4B6C7",
+        "#9576A5"
+      ],
+      "sequential": [
+        "#D6DBD2",
+        "#9AA998",
+        "#657D64",
+        "#4E6658"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#657D64",
+        "positive_or_case": "#9576A5",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/new.bronze_lilac/palette.json",
+      "bio_mplstyle": "04_reuse/new.bronze_lilac.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#CBD1CA"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E6EAE6"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E2EAEE"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F3ECE2"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#DAD2DE"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F7F8F7"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#55625C"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#665F73"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P14",
+      "bio_id": "xhs.ultramarine_ochre",
+      "name": "群青赭橘",
+      "family": "xhs.ultramarine_ochre",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "对比明快、群青暖橘、重点鲜明。",
+      "use": "双轨互证闭环图、干湿实验结合路线图。",
+      "status_code": "candidate_existing",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#3A6798",
+        "#CC8537",
+        "#4E8064",
+        "#B86A78",
+        "#725498",
+        "#3A9898",
+        "#8D983F",
+        "#9B7254"
+      ],
+      "diverging": [
+        "#3A6798",
+        "#90A7BD",
+        "#EEEDE6",
+        "#DCB78B",
+        "#CC8537"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#3A6798",
+        "positive_or_case": "#CC8537",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/xhs.ultramarine_ochre/palette.json",
+      "bio_mplstyle": "04_reuse/xhs.ultramarine_ochre.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#BECBD9"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#DFE7EF"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E3EBE6"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F4E7E9"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E8D6C1"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F5F7FA"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#465A6E"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#79644C"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P15",
+      "bio_id": "xhs.dusk_violet",
+      "name": "暮山紫黛",
+      "family": "xhs.dusk_violet",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "沉郁雅致、紫黛青绿、学理深厚。",
+      "use": "神经科学、表观遗传、高维组学分析流程。",
+      "status_code": "candidate_existing",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#5D5A8C",
+        "#4F8177",
+        "#AD8D5E",
+        "#A96B7F",
+        "#537C9E",
+        "#8C975C",
+        "#8A679E",
+        "#8D6C59"
+      ],
+      "diverging": [
+        "#5D5A8C",
+        "#A3A1B7",
+        "#EEEDE6",
+        "#9BB5AC",
+        "#4F8177"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#5D5A8C",
+        "positive_or_case": "#4F8177",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/xhs.dusk_violet/palette.json",
+      "bio_mplstyle": "04_reuse/xhs.dusk_violet.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C8C7D5"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E5E5ED"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F2EDE5"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F1E7EB"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#C8D5D2"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F7F7F9"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#53556A"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#4E6363"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P16",
+      "bio_id": "xhs.mist_blue_mulberry",
+      "name": "雾蓝莓紫",
+      "family": "xhs.mist_blue_mulberry",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "清雾蓝调、莓果微红、优雅协调。",
+      "use": "肿瘤基础与临床转化、标志物筛选验证路线。",
+      "status_code": "candidate_existing",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#5B759E",
+        "#AE6479",
+        "#608D88",
+        "#A49450",
+        "#815177",
+        "#41475A",
+        "#BD8A6E",
+        "#818F62"
+      ],
+      "diverging": [
+        "#5B759E",
+        "#A2AFC1",
+        "#EEEDE6",
+        "#CDA6AD",
+        "#AE6479"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#5B759E",
+        "positive_or_case": "#AE6479",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/xhs.mist_blue_mulberry/palette.json",
+      "bio_mplstyle": "04_reuse/xhs.mist_blue_mulberry.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C8CFDA"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E5E9EF"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E6EDEC"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F0EEE3"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E0CDD3"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F7F8FA"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#525F70"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#6F5964"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P17",
+      "bio_id": "xhs.moss_terracotta",
+      "name": "苔青赤陶",
+      "family": "xhs.moss_terracotta",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "自然大地、苔青暖陶、沉实稳健。",
+      "use": "动物实验分组流程、肠道菌群与代谢机制路线。",
+      "status_code": "candidate_existing",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#527D66",
+        "#C57266",
+        "#B39A46",
+        "#795B50",
+        "#4D92A4",
+        "#A87485",
+        "#87965D",
+        "#617C9B"
+      ],
+      "diverging": [
+        "#527D66",
+        "#9DB3A3",
+        "#EEEDE6",
+        "#D9ADA3",
+        "#C57266"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#527D66",
+        "positive_or_case": "#C57266",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/xhs.moss_terracotta/palette.json",
+      "bio_mplstyle": "04_reuse/xhs.moss_terracotta.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#C5D1CB"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E3EAE7"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F3EFE1"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#EAE5E3"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E6D1CE"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F6F8F7"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#4F625D"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#775E5D"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P18",
+      "bio_id": "xhs.sea_pine_lilac",
+      "name": "海松灰紫",
+      "family": "xhs.sea_pine_lilac",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "海松青碧、柔紫呼应、清爽灵动。",
+      "use": "空间组学、多模态数据整合、计算生物学流程。",
+      "status_code": "candidate_existing",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#357F8C",
+        "#7B6EA8",
+        "#B08C54",
+        "#AE657D",
+        "#4F85A6",
+        "#6B8A68",
+        "#975E88",
+        "#81854C"
+      ],
+      "diverging": [
+        "#357F8C",
+        "#8EB4B7",
+        "#EEEDE6",
+        "#B2ABC6",
+        "#7B6EA8"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#357F8C",
+        "positive_or_case": "#7B6EA8",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/xhs.sea_pine_lilac/palette.json",
+      "bio_mplstyle": "04_reuse/xhs.sea_pine_lilac.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#BDD2D5"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#DFEBED"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F2EDE4"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F2E6EA"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#D3D0DF"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F5F9F9"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#45626A"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#5D5C74"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P19",
+      "bio_id": "xhs.multiclass_paper",
+      "name": "论文多群色",
+      "family": "xhs.multiclass_paper",
+      "category_code": "H",
+      "group": "H类 · 生信联动·东方矿彩与参考调和",
+      "style": "高区分度、顶刊多群、明快规范。",
+      "use": "三组以上并行分组、多面板课题集群总图（式 12）。",
+      "status_code": "candidate_existing",
+      "dark_mode": false,
+      "paper": "#FCFBF8",
+      "tokens": {
+        "text": "#2F444E",
+        "secondary_text": "#586B73",
+        "paper": "#FCFBF8",
+        "panel": "#F6F7F5",
+        "grid": "#DCE2DE",
+        "axis": "#A3B0B2",
+        "neutral_point": "#A9B3AF"
+      },
+      "categorical": [
+        "#377DAD",
+        "#B75D57",
+        "#7C68A5",
+        "#3E8C6B",
+        "#BD9842",
+        "#A55C8B",
+        "#2E8D9F",
+        "#A46E4F"
+      ],
+      "diverging": [
+        "#377DAD",
+        "#8FB3C8",
+        "#EEEDE6",
+        "#D1A29C",
+        "#B75D57"
+      ],
+      "sequential": [
+        "#D9E3D8",
+        "#92AEA0",
+        "#427B6A",
+        "#285046"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#377DAD",
+        "positive_or_case": "#B75D57",
+        "volcano_other": "#A9B3AF",
+        "volcano_point_alpha": 0.82,
+        "volcano_other_alpha": 0.45,
+        "density_fill_alpha": 0.35,
+        "umap_alpha": 0.8,
+        "label_backdrop_alpha": 0.88,
+        "lollipop_stem_alpha": 0.65,
+        "heatmap": "双向色阶；图例保留实际范围，比较图固定±2",
+        "enrichment": "线色表示NES正负；点色表示−log10(BH q)，面积表示通路大小"
+      },
+      "bio_file": "02_候选/xhs.multiclass_paper/palette.json",
+      "bio_mplstyle": "04_reuse/xhs.multiclass_paper.mplstyle",
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#BED1DF"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#DFEAF2"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#EAE7F1"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#E0EDE7"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E3CBCA"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F5F8FB"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#456276"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#725658"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P20",
+      "bio_id": "soft.p20",
+      "name": "雾蓝纸白",
+      "family": "soft",
+      "category_code": "A",
+      "group": "A类 · 技术路线类",
+      "style": "清淡、理性、纸面感。",
+      "use": "单主链技术路线、通用研究框架、项目说明。",
+      "status_code": "approved_soft",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F9FAFB",
+        "grid": "#E5E7EB",
+        "axis": "#9CA3AF",
+        "neutral_point": "#9CA3AF"
+      },
+      "categorical": [
+        "#616B74",
+        "#A0A6AE",
+        "#7F8D9B",
+        "#8D96A2",
+        "#7F8D9B",
+        "#6B7280"
+      ],
+      "diverging": [
+        "#616B74",
+        "#F5F5F4",
+        "#A0A6AE"
+      ],
+      "sequential": [
+        "#CFDEEA",
+        "#616B74",
+        "#1F2937"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#616B74",
+        "positive_or_case": "#A0A6AE"
+      },
+      "bio_file": "03_同源扩展/soft.p20/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#CFDEEA"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#E7EFF6"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F6F8FA"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#CFDEEA"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FAFCFD"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#616B74"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#616B74"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P25",
+      "bio_id": "soft.p25",
+      "name": "柔和三分组",
+      "family": "soft",
+      "category_code": "B",
+      "group": "B类 · 实验分组类",
+      "style": "均衡、清楚、通用。",
+      "use": "三条并行路径、三类证据、部门协作与综合汇总。",
+      "status_code": "approved_soft",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F9FAFB",
+        "grid": "#E5E7EB",
+        "axis": "#9CA3AF",
+        "neutral_point": "#9CA3AF"
+      },
+      "categorical": [
+        "#666D75",
+        "#706B69",
+        "#878F9D",
+        "#9098A3",
+        "#999698",
+        "#6B7280"
+      ],
+      "diverging": [
+        "#666D75",
+        "#F5F5F4",
+        "#706B69"
+      ],
+      "sequential": [
+        "#DDE2ED",
+        "#666D75",
+        "#1F2937"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#666D75",
+        "positive_or_case": "#706B69"
+      },
+      "bio_file": "03_同源扩展/soft.p25/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#DDE2ED"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#EEF2F8"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#E7F6EF"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#FEEFE4"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#F8DECC"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FCFCFE"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#666D75"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#706B69"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "P30",
+      "bio_id": "soft.p30",
+      "name": "石墨浅灰",
+      "family": "soft",
+      "category_code": "D",
+      "group": "D类 · 通用中性类",
+      "style": "中性、克制、商务。",
+      "use": "技术路线备选稿、内部评审版。",
+      "status_code": "approved_soft",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F9FAFB",
+        "grid": "#E5E7EB",
+        "axis": "#9CA3AF",
+        "neutral_point": "#9CA3AF"
+      },
+      "categorical": [
+        "#696E72",
+        "#A1A5AC",
+        "#8B9098",
+        "#9398A0",
+        "#959AA2",
+        "#6B7280"
+      ],
+      "diverging": [
+        "#696E72",
+        "#F5F5F4",
+        "#A1A5AC"
+      ],
+      "sequential": [
+        "#E4E4E4",
+        "#696E72",
+        "#1F2937"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#696E72",
+        "positive_or_case": "#A1A5AC"
+      },
+      "bio_file": "03_同源扩展/soft.p30/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 结果浅底",
+          "hex": "#E4E4E4"
+        },
+        {
+          "role": "主体节点浅底",
+          "hex": "#F3F3F3"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#F7F7F6"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F7F7F6"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E4E4E4"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FDFDFD"
+        },
+        {
+          "role": "结构线 / 普通描边",
+          "hex": "#696E72"
+        },
+        {
+          "role": "重点描边",
+          "hex": "#696E72"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C01",
+      "bio_id": "clear.c01",
+      "name": "瓷白·克莱因蓝",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 现代明净",
+      "style": "极净瓷白 × 高纯克莱因钴蓝 × 朱红焦点（零莫兰迪默认首选）",
+      "use": "现代科技/医学旗舰汇报、工作台 UI、高辨识网页与图表",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#0047FF",
+        "#E11D2E",
+        "#00876C",
+        "#D97706",
+        "#4F46E5",
+        "#0284C7"
+      ],
+      "diverging": [
+        "#0047FF",
+        "#FFFFFF",
+        "#E11D2E"
+      ],
+      "sequential": [
+        "#EBF2FF",
+        "#0047FF",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#0047FF",
+        "positive_or_case": "#E11D2E"
+      },
+      "bio_file": "03_同源扩展/clear.c01/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏清浅底",
+          "hex": "#EBF2FF"
+        },
+        {
+          "role": "主体卡片 / 核心浅底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "辅助 / 第二组清浅底",
+          "hex": "#ECFDF5"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFF1F2"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#F1F5F9"
+        },
+        {
+          "role": "结构线 / 主色",
+          "hex": "#0047FF"
+        },
+        {
+          "role": "重点描边 / 强调色",
+          "hex": "#E11D2E"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#FFFBEB"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C02",
+      "bio_id": "clear.c02",
+      "name": "纯白·国际朱红",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 现代明净",
+      "style": "绝对纯白 × 国际朱红 × 漆黑锐利对比",
+      "use": "瑞士网格海报、指南强结论发布、高冲击力网页门户",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#E11D2E",
+        "#09090B",
+        "#0047FF",
+        "#D97706",
+        "#059669",
+        "#7C3AED"
+      ],
+      "diverging": [
+        "#E11D2E",
+        "#FFFFFF",
+        "#09090B"
+      ],
+      "sequential": [
+        "#FFF1F2",
+        "#E11D2E",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#E11D2E",
+        "positive_or_case": "#09090B"
+      },
+      "bio_file": "03_同源扩展/clear.c02/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏清浅底",
+          "hex": "#FFF1F2"
+        },
+        {
+          "role": "主体卡片 / 核心浅底",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "辅助 / 第二组清浅底",
+          "hex": "#F1F5F9"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFE4E6"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "结构线 / 主色",
+          "hex": "#E11D2E"
+        },
+        {
+          "role": "重点描边 / 强调色",
+          "hex": "#09090B"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#FEF9C3"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C03",
+      "bio_id": "clear.c03",
+      "name": "雪白·翡翠碧青",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 现代明净",
+      "style": "澄澈医学翡翠青 × 活力琥珀橙 × 雪白通透画布",
+      "use": "现代医院服务门户、临床病例全景、医疗健康产品",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#00876C",
+        "#EA580C",
+        "#0284C7",
+        "#059669",
+        "#D97706",
+        "#0F172A"
+      ],
+      "diverging": [
+        "#00876C",
+        "#FFFFFF",
+        "#EA580C"
+      ],
+      "sequential": [
+        "#E6F7F3",
+        "#00876C",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#00876C",
+        "positive_or_case": "#EA580C"
+      },
+      "bio_file": "03_同源扩展/clear.c03/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏清浅底",
+          "hex": "#E6F7F3"
+        },
+        {
+          "role": "主体卡片 / 核心浅底",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "辅助 / 第二组清浅底",
+          "hex": "#F0F9FF"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFF7ED"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "结构线 / 主色",
+          "hex": "#00876C"
+        },
+        {
+          "role": "重点描边 / 强调色",
+          "hex": "#EA580C"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#ECFDF5"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C04",
+      "bio_id": "clear.c04",
+      "name": "冰白·电光靛青",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 现代明净",
+      "style": "高纯电光靛紫 × 澄澈天青 × 光学玻璃清透感",
+      "use": "前沿生信、单细胞多组学、AI 医疗与创新转化",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#4F46E5",
+        "#0891B2",
+        "#DB2777",
+        "#059669",
+        "#D97706",
+        "#1D4ED8"
+      ],
+      "diverging": [
+        "#4F46E5",
+        "#FFFFFF",
+        "#0891B2"
+      ],
+      "sequential": [
+        "#EEF2FF",
+        "#4F46E5",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#4F46E5",
+        "positive_or_case": "#0891B2"
+      },
+      "bio_file": "03_同源扩展/clear.c04/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏清浅底",
+          "hex": "#EEF2FF"
+        },
+        {
+          "role": "主体卡片 / 核心浅底",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "辅助 / 第二组清浅底",
+          "hex": "#ECFEFF"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FDF2F8"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "结构线 / 主色",
+          "hex": "#4F46E5"
+        },
+        {
+          "role": "重点描边 / 强调色",
+          "hex": "#0891B2"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#F5F3FF"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C05",
+      "bio_id": "clear.c05",
+      "name": "纯白·皇家深蓝",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 科研顶刊",
+      "style": "纯白出版级画布 × 皇家深蓝 × 正朱红双色科学对比",
+      "use": "Nature/NEJM 顶刊图表风、临床试验 RCT、学位论文答辩",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#0F3480",
+        "#D92027",
+        "#00876C",
+        "#D97706",
+        "#4F46E5",
+        "#0284C7"
+      ],
+      "diverging": [
+        "#0F3480",
+        "#FFFFFF",
+        "#D92027"
+      ],
+      "sequential": [
+        "#EBF3FF",
+        "#0F3480",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#0F3480",
+        "positive_or_case": "#D92027"
+      },
+      "bio_file": "03_同源扩展/clear.c05/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏清浅底",
+          "hex": "#EBF3FF"
+        },
+        {
+          "role": "主体卡片 / 核心浅底",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "辅助 / 第二组清浅底",
+          "hex": "#F1F5F9"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FEF2F2"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "结构线 / 主色",
+          "hex": "#0F3480"
+        },
+        {
+          "role": "重点描边 / 强调色",
+          "hex": "#D92027"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#ECFDF5"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C06",
+      "bio_id": "clear.c06",
+      "name": "纯白·钴蓝琥珀",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 科研顶刊",
+      "style": "明朗澄澈天蓝 × 纯净琥珀金，冷暖对比极易分辨",
+      "use": "多中心队列趋势对比、医院运行看板、医学统计图",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#0284C7",
+        "#D97706",
+        "#059669",
+        "#E11D2E",
+        "#4F46E5",
+        "#0F172A"
+      ],
+      "diverging": [
+        "#0284C7",
+        "#FFFFFF",
+        "#D97706"
+      ],
+      "sequential": [
+        "#E0F2FE",
+        "#0284C7",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#0284C7",
+        "positive_or_case": "#D97706"
+      },
+      "bio_file": "03_同源扩展/clear.c06/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏清浅底",
+          "hex": "#E0F2FE"
+        },
+        {
+          "role": "主体卡片 / 核心浅底",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "辅助 / 第二组清浅底",
+          "hex": "#F0FDF4"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFFBEB"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "结构线 / 主色",
+          "hex": "#0284C7"
+        },
+        {
+          "role": "重点描边 / 强调色",
+          "hex": "#B45309"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#EFF6FF"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C08",
+      "bio_id": "clear.c08",
+      "name": "冰白·深紫青碧",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 科研顶刊",
+      "style": "饱满皇家紫 × 鲜明青碧，多亚群高区分度",
+      "use": "单细胞 UMAP 聚类、空间转录组与免疫微环境图谱",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#6D28D9",
+        "#0D9488",
+        "#E11D2E",
+        "#0284C7",
+        "#D97706",
+        "#059669"
+      ],
+      "diverging": [
+        "#6D28D9",
+        "#FFFFFF",
+        "#0D9488"
+      ],
+      "sequential": [
+        "#F3E8FF",
+        "#6D28D9",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#6D28D9",
+        "positive_or_case": "#0D9488"
+      },
+      "bio_file": "03_同源扩展/clear.c08/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏清浅底",
+          "hex": "#F3E8FF"
+        },
+        {
+          "role": "主体卡片 / 核心浅底",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "辅助 / 第二组清浅底",
+          "hex": "#ECFEFF"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFF1F2"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "结构线 / 主色",
+          "hex": "#6D28D9"
+        },
+        {
+          "role": "重点描边 / 强调色",
+          "hex": "#0D9488"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#FEF3C7"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C09",
+      "bio_id": "clear.c09",
+      "name": "黑曜·激光天青",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 暗夜高纯",
+      "style": "深邃纯黑曜石底 × 激光天青 × 明亮琥珀金",
+      "use": "暗夜演讲台 Keynote、生信控制台、精密蓝图与大会发布",
+      "status_code": "approved_clear",
+      "dark_mode": true,
+      "paper": "#090D16",
+      "tokens": {
+        "text": "#F1F5F9",
+        "secondary_text": "#94A3B8",
+        "paper": "#090D16",
+        "panel": "#111827",
+        "grid": "#1E293B",
+        "axis": "#64748B",
+        "neutral_point": "#64748B"
+      },
+      "categorical": [
+        "#00D4FF",
+        "#FFB000",
+        "#10B981",
+        "#F43F5E",
+        "#818CF8",
+        "#38BDF8"
+      ],
+      "diverging": [
+        "#00D4FF",
+        "#FFFFFF",
+        "#FFB000"
+      ],
+      "sequential": [
+        "#111827",
+        "#00D4FF",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#00D4FF",
+        "positive_or_case": "#FFB000"
+      },
+      "bio_file": "03_同源扩展/clear.c09/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏深底",
+          "hex": "#111827"
+        },
+        {
+          "role": "主体卡片 / 面板底",
+          "hex": "#0F172A"
+        },
+        {
+          "role": "辅助 / 第二组面板",
+          "hex": "#162033"
+        },
+        {
+          "role": "少量重点高亮底",
+          "hex": "#1E293B"
+        },
+        {
+          "role": "可选分区极深底",
+          "hex": "#090D16"
+        },
+        {
+          "role": "结构线 / 发光主色",
+          "hex": "#00D4FF"
+        },
+        {
+          "role": "重点描边 / 琥珀强调",
+          "hex": "#FFB000"
+        },
+        {
+          "role": "第三组面板底",
+          "hex": "#132238"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C10",
+      "bio_id": "clear.c10",
+      "name": "纯黑·霓虹翠金",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 暗夜高纯",
+      "style": "纯炭黑暗房 × 翡翠绿光 × 炽烈金黄",
+      "use": "实时质控遥测面板、工程监控大屏、暗房影像对比",
+      "status_code": "approved_clear",
+      "dark_mode": true,
+      "paper": "#0A0F14",
+      "tokens": {
+        "text": "#F1F5F9",
+        "secondary_text": "#94A3B8",
+        "paper": "#0A0F14",
+        "panel": "#111827",
+        "grid": "#1E293B",
+        "axis": "#64748B",
+        "neutral_point": "#64748B"
+      },
+      "categorical": [
+        "#10B981",
+        "#F59E0B",
+        "#38BDF8",
+        "#F43F5E",
+        "#A78BFA",
+        "#34D399"
+      ],
+      "diverging": [
+        "#10B981",
+        "#FFFFFF",
+        "#F59E0B"
+      ],
+      "sequential": [
+        "#111C22",
+        "#10B981",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#10B981",
+        "positive_or_case": "#F59E0B"
+      },
+      "bio_file": "03_同源扩展/clear.c10/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏深底",
+          "hex": "#111C22"
+        },
+        {
+          "role": "主体卡片 / 面板底",
+          "hex": "#0F171E"
+        },
+        {
+          "role": "辅助 / 第二组面板",
+          "hex": "#15232B"
+        },
+        {
+          "role": "少量重点高亮底",
+          "hex": "#1E2D28"
+        },
+        {
+          "role": "可选分区极深底",
+          "hex": "#0A0F14"
+        },
+        {
+          "role": "结构线 / 发光主色",
+          "hex": "#10B981"
+        },
+        {
+          "role": "重点描边 / 金色强调",
+          "hex": "#F59E0B"
+        },
+        {
+          "role": "第三组面板底",
+          "hex": "#12242E"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C11",
+      "bio_id": "clear.c11",
+      "name": "深蓝·电光洋红",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 暗夜高纯",
+      "style": "午夜深蓝 × 电光天蓝 × 鲜明洋红强戏剧对比",
+      "use": "AI 医疗发布、转化突破路演、重磅大会 Keynote",
+      "status_code": "approved_clear",
+      "dark_mode": true,
+      "paper": "#0B1120",
+      "tokens": {
+        "text": "#F1F5F9",
+        "secondary_text": "#94A3B8",
+        "paper": "#0B1120",
+        "panel": "#111827",
+        "grid": "#1E293B",
+        "axis": "#64748B",
+        "neutral_point": "#64748B"
+      },
+      "categorical": [
+        "#38BDF8",
+        "#F43F5E",
+        "#FBBF24",
+        "#34D399",
+        "#A855F7",
+        "#60A5FA"
+      ],
+      "diverging": [
+        "#38BDF8",
+        "#FFFFFF",
+        "#F43F5E"
+      ],
+      "sequential": [
+        "#131C31",
+        "#38BDF8",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#38BDF8",
+        "positive_or_case": "#F43F5E"
+      },
+      "bio_file": "03_同源扩展/clear.c11/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏深底",
+          "hex": "#131C31"
+        },
+        {
+          "role": "主体卡片 / 面板底",
+          "hex": "#10182B"
+        },
+        {
+          "role": "辅助 / 第二组面板",
+          "hex": "#17233D"
+        },
+        {
+          "role": "少量重点高亮底",
+          "hex": "#2A1527"
+        },
+        {
+          "role": "可选分区极深底",
+          "hex": "#0B1120"
+        },
+        {
+          "role": "结构线 / 发光主色",
+          "hex": "#38BDF8"
+        },
+        {
+          "role": "重点描边 / 洋红强调",
+          "hex": "#F43F5E"
+        },
+        {
+          "role": "第三组面板底",
+          "hex": "#1B2542"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C12",
+      "bio_id": "clear.c12",
+      "name": "盛典·正红鎏金",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 党政红金",
+      "style": "纯正中国红 × 璀璨鎏金 × 极净亮象牙白（庄重透亮零发灰）",
+      "use": "党建述职、党委大会、高规格政务与院务大型报告",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFDF7",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFDF7",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#C8102E",
+        "#F4B400",
+        "#991B1B",
+        "#D97706",
+        "#DC2626",
+        "#7F1D1D"
+      ],
+      "diverging": [
+        "#C8102E",
+        "#FFFFFF",
+        "#F4B400"
+      ],
+      "sequential": [
+        "#FEF3C7",
+        "#C8102E",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#C8102E",
+        "positive_or_case": "#F4B400"
+      },
+      "bio_file": "03_同源扩展/clear.c12/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 顶栏暖金底",
+          "hex": "#FEF3C7"
+        },
+        {
+          "role": "主体卡片 / 亮象牙底",
+          "hex": "#FFFDF7"
+        },
+        {
+          "role": "辅助 / 第二组亮金底",
+          "hex": "#FFFBEB"
+        },
+        {
+          "role": "少量重点浅红底",
+          "hex": "#FEF2F2"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#FFFBF0"
+        },
+        {
+          "role": "结构线 / 中国正红",
+          "hex": "#C8102E"
+        },
+        {
+          "role": "重点描边 / 鎏金主色",
+          "hex": "#B45309"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#FEF9C3"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C15",
+      "bio_id": "clear.c15",
+      "name": "包豪斯·原色三元",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 几何撞色",
+      "style": "纯白画布 × 纯正红蓝黄黑原色几何撞色",
+      "use": "包豪斯教学课件、工作坊、创意提案与现代视觉传达",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#0052CC",
+        "#E61919",
+        "#FACC15",
+        "#09090B",
+        "#00876C",
+        "#4F46E5"
+      ],
+      "diverging": [
+        "#0052CC",
+        "#FFFFFF",
+        "#E61919"
+      ],
+      "sequential": [
+        "#DBEAFE",
+        "#0052CC",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#0052CC",
+        "positive_or_case": "#E61919"
+      },
+      "bio_file": "03_同源扩展/clear.c15/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 原色浅蓝底",
+          "hex": "#DBEAFE"
+        },
+        {
+          "role": "主体卡片 / 纯白底",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "辅助 / 亮黄提示底",
+          "hex": "#FEF08A"
+        },
+        {
+          "role": "少量重点浅红底",
+          "hex": "#FEE2E2"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "结构线 / 包豪斯蓝",
+          "hex": "#0052CC"
+        },
+        {
+          "role": "重点描边 / 包豪斯红",
+          "hex": "#E61919"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#FEF9C3"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "C16",
+      "bio_id": "clear.c16",
+      "name": "极简·黑白鎏金",
+      "family": "clear",
+      "category_code": "I",
+      "group": "去莫兰迪 · 极简高奢",
+      "style": "极净纯白 × 绝对漆黑 × 精准琥珀金线",
+      "use": "高端杂志社论、策展级多图画册、建筑与设计档案",
+      "status_code": "approved_clear",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#F8FAFC",
+        "grid": "#E2E8F0",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#09090B",
+        "#D97706",
+        "#0047FF",
+        "#E11D2E",
+        "#059669",
+        "#475569"
+      ],
+      "diverging": [
+        "#09090B",
+        "#FFFFFF",
+        "#D97706"
+      ],
+      "sequential": [
+        "#F8FAFC",
+        "#09090B",
+        "#090D16"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#09090B",
+        "positive_or_case": "#D97706"
+      },
+      "bio_file": "03_同源扩展/clear.c16/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 极净浅底",
+          "hex": "#F8FAFC"
+        },
+        {
+          "role": "主体卡片 / 纯白底",
+          "hex": "#FFFFFF"
+        },
+        {
+          "role": "辅助 / 冰灰清浅底",
+          "hex": "#F1F5F9"
+        },
+        {
+          "role": "少量重点鎏金浅底",
+          "hex": "#FFFBEB"
+        },
+        {
+          "role": "可选分区极净底",
+          "hex": "#FAFAFA"
+        },
+        {
+          "role": "结构线 / 极墨黑",
+          "hex": "#09090B"
+        },
+        {
+          "role": "重点描边 / 精准金线",
+          "hex": "#B45309"
+        },
+        {
+          "role": "第三组清浅底",
+          "hex": "#F4F4F5"
+        }
+      ],
+      "notes": {
+        "dir": "",
+        "assign": "",
+        "bound": ""
+      }
+    },
+    {
+      "id": "D01",
+      "bio_id": "contrast.bay_cream",
+      "name": "海湾蓝·奶油黄",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 清爽活力",
+      "style": "晴朗海湾蓝 × 温润奶油黄，明快通透、亲和力强",
+      "use": "学术汇报 PPT、临床队列对比、医学科普与现代展示网页",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#0092DD",
+        "#B0B189",
+        "#00A88A",
+        "#FF5E2B",
+        "#6D2348",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#0092DD",
+        "#FFFCB9"
+      ],
+      "diverging": [
+        "#0092DD",
+        "#FFFCB9",
+        "#B0B189"
+      ],
+      "sequential": [
+        "#D6EEFA",
+        "#0092DD",
+        "#075C8D"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#0092DD",
+        "positive_or_case": "#B0B189"
+      },
+      "bio_file": "03_同源扩展/contrast.bay_cream/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#D6EEFA"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#FFFDE2"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DBF3EF"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFFCB9"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F2FAFD"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#0283C7"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#038D77"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#FFE8E1"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#0092DD` × `#FFFCB9`",
+        "assign": "海湾蓝定主干与阶段标题，奶油黄作核心节点与重点浅底呼应，青绿承担辅助支路。",
+        "bound": "原图双色 #0092DD × #FFFCB9；细描边已同系微深以确保投影与白纸打印清晰。"
+      }
+    },
+    {
+      "id": "D02",
+      "bio_id": "contrast.tangerine_vanilla",
+      "name": "柑橘橙·香草黄",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 清爽活力",
+      "style": "鲜活柑橘橙 × 柔和香草黄，暖意充沛、视觉记忆点极强",
+      "use": "创新转化路演、干预路径流程、重点结论突出海报与活力 PPT",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#FF5E2B",
+        "#B5AF90",
+        "#0092DD",
+        "#057E5A",
+        "#6D2348",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#FF5E2B",
+        "#FFF3BF"
+      ],
+      "diverging": [
+        "#FF5E2B",
+        "#FFF3BF",
+        "#B5AF90"
+      ],
+      "sequential": [
+        "#FFE5DD",
+        "#FF5E2B",
+        "#943E29"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#FF5E2B",
+        "positive_or_case": "#B5AF90"
+      },
+      "bio_file": "03_同源扩展/contrast.tangerine_vanilla/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#FFE5DD"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#FFF9DB"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DBF0FA"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFF3BF"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FFF7F4"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#D4512A"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#0283C7"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#DCEDE8"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#FF5E2B` × `#FFF3BF`",
+        "assign": "香草黄作大面积温和托底，柑橘橙仅用于主链骨架与核心创新点聚焦，克制高饱和面积。",
+        "bound": "原图双色 #FF5E2B × #FFF3BF；暖色视觉权重高，正文区务必保持充裕留白。"
+      }
+    },
+    {
+      "id": "D03",
+      "bio_id": "contrast.peacock_sakura",
+      "name": "孔雀绿·樱花粉",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 清爽活力",
+      "style": "清冽孔雀绿 × 轻盈樱花粉，经典红绿补色柔化、辨识度极佳",
+      "use": "单细胞双群对照、细胞/免疫互作图、医学与生命科学高颜值汇报",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#00A88A",
+        "#FEA9C8",
+        "#0092DD",
+        "#E1B839",
+        "#6D2348",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#00A88A",
+        "#FEA9C8"
+      ],
+      "diverging": [
+        "#00A88A",
+        "#FAF9F6",
+        "#0092DD"
+      ],
+      "sequential": [
+        "#D6F1EC",
+        "#00A88A",
+        "#08645B"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#00A88A",
+        "positive_or_case": "#FEA9C8"
+      },
+      "bio_file": "03_同源扩展/contrast.peacock_sakura/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#D6F1EC"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#FFF1F6"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DBF0FA"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFE4EE"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F2FBF9"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#038E78"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#9F6F88"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#FBF5E3"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#00A88A` × `#FEA9C8`",
+        "assign": "孔雀绿承载主线与对照组，樱花粉柔和标识实验/阳性支路与唯一核心亮点。",
+        "bound": "原图双色 #00A88A × #FEA9C8；色觉友好需配合实虚线或图标区分，不单靠粉绿。"
+      }
+    },
+    {
+      "id": "D04",
+      "bio_id": "contrast.freshleaf_ivory",
+      "name": "新叶绿·米白",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 清爽活力",
+      "style": "清新新叶绿 × 暖润米白，护眼舒展、自然生命力",
+      "use": "植物/微生态/代谢研究、公卫与护理干预路线、长文阅读界面",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#64B46E",
+        "#ACB0A6",
+        "#0092DD",
+        "#FF5E2B",
+        "#8D2F26",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#67B970",
+        "#FCFFE7"
+      ],
+      "diverging": [
+        "#64B46E",
+        "#FCFFE7",
+        "#ACB0A6"
+      ],
+      "sequential": [
+        "#E7F4E8",
+        "#64B46E",
+        "#386148"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#64B46E",
+        "positive_or_case": "#ACB0A6"
+      },
+      "bio_file": "03_同源扩展/contrast.freshleaf_ivory/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#E7F4E8"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#FCFFE7"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DBF0FA"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#EEF9E4"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F7FCF8"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#4F8C5C"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#0285C9"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#FFE8E1"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#67B970` × `#FCFFE7`",
+        "assign": "米白作洁净呼吸感主节点底，新叶绿构建清晰主干，暖橙作单点关键结果提示。",
+        "bound": "原图双色 #67B970 × #FCFFE7；结构线在同系深绿内加深以保证细线 W3C AA 达标。"
+      }
+    },
+    {
+      "id": "D05",
+      "bio_id": "contrast.pomelo_cotton",
+      "name": "青柚绿·棉花糖粉",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 清爽活力",
+      "style": "明快青柚绿 × 甜润棉花糖粉，轻盈马卡龙双浅对比",
+      "use": "双组对照轻盈卡片、教学课件、年轻化科普长图与创意专题页",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#8AAE6B",
+        "#FFB9DB",
+        "#057E5A",
+        "#EC5268",
+        "#0092DD",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#CBFF8F",
+        "#FFB9DB"
+      ],
+      "diverging": [
+        "#8AAE6B",
+        "#FAF9F6",
+        "#057E5A"
+      ],
+      "sequential": [
+        "#ECFFD6",
+        "#8AAE6B",
+        "#4A5E47"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#8AAE6B",
+        "positive_or_case": "#FFB9DB"
+      },
+      "bio_file": "03_同源扩展/contrast.pomelo_cotton/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#ECFFD6"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#F6FFEA"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DCEDE8"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFE4F1"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FCFFF9"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#688558"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#96728C"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#FCE7EA"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#CBFF8F` × `#FFB9DB`",
+        "assign": "青柚绿与棉花糖粉分别承担左右双轨浅底，配套深翡翠绿与深莓红细描边锚定结构清晰度。",
+        "bound": "原图双色 #CBFF8F × #FFB9DB 均偏亮，严禁直接作白底细文字或细线，必须配深化描边。"
+      }
+    },
+    {
+      "id": "D06",
+      "bio_id": "contrast.coral_glacier",
+      "name": "珊瑚红·冰川蓝",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 清爽活力",
+      "style": "鲜明珊瑚红 × 清透冰川蓝，冷暖双极强对比、科研图表万能",
+      "use": "肿瘤高低风险分组、火山图/生存曲线红蓝对照、双轨互证技术路线",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#EC5268",
+        "#90D7FE",
+        "#00A88A",
+        "#E1B839",
+        "#6D2348",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#EC5268",
+        "#90D7FE"
+      ],
+      "diverging": [
+        "#EC5268",
+        "#FAF9F6",
+        "#00A88A"
+      ],
+      "sequential": [
+        "#E6F5FF",
+        "#EC5268",
+        "#943B4E"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#EC5268",
+        "positive_or_case": "#90D7FE"
+      },
+      "bio_file": "03_同源扩展/contrast.coral_glacier/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#E6F5FF"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#F2FAFF"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DBF3EF"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFE4E8"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FEF6F7"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#D64C62"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#57819D"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#FBF5E3"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#EC5268` × `#90D7FE`",
+        "assign": "冰川蓝极浅底承载常规流程与对照组，珊瑚红克制用于阳性/高危分支与核心靶点聚焦。",
+        "bound": "原图双色 #EC5268 × #90D7FE；与生信红蓝语义高度契合，兼顾科研严谨与现代明快。"
+      }
+    },
+    {
+      "id": "D07",
+      "bio_id": "contrast.sky_sprout",
+      "name": "碧空蓝·嫩芽绿",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 清爽活力",
+      "style": "清澈碧空蓝 × 鲜亮嫩芽绿，蓝绿同邻冷清亮、科技与生科感强",
+      "use": "AI/计算生物学流程、多组学整合看板、前沿科技医学汇报",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#05A4F9",
+        "#98B785",
+        "#057E5A",
+        "#EC5268",
+        "#6D2348",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#05A4F9",
+        "#D4FFAF"
+      ],
+      "diverging": [
+        "#05A4F9",
+        "#D4FFAF",
+        "#98B785"
+      ],
+      "sequential": [
+        "#D7F0FE",
+        "#05A4F9",
+        "#0B5D8E"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#05A4F9",
+        "positive_or_case": "#98B785"
+      },
+      "bio_file": "03_同源扩展/contrast.sky_sprout/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#D7F0FE"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#F0FFE3"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DCEDE8"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#E0FFC4"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F2FAFF"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#0882C7"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#057E5A"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#FCE7EA"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#05A4F9` × `#D4FFAF`",
+        "assign": "碧空蓝定骨架主线，嫩芽绿柔和托底关键验证或数据产出模块，保持整体清冽通透。",
+        "bound": "原图双色 #05A4F9 × #D4FFAF；嫩芽绿仅作浅底填充，描边采用同系深叶绿保证清晰。"
+      }
+    },
+    {
+      "id": "D08",
+      "bio_id": "contrast.emerald_sunflower",
+      "name": "翡翠绿·向日葵黄",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 复古高级",
+      "style": "深邃翡翠绿 × 炽烈向日葵黄，高贵复古绿金撞色、气场出众",
+      "use": "旗舰级大会汇报、医学顶刊总览图、多中心大项目技术路线",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#057E5A",
+        "#FFD535",
+        "#0092DD",
+        "#A33B3A",
+        "#6D2348",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#057E5A",
+        "#FFD535"
+      ],
+      "diverging": [
+        "#057E5A",
+        "#FFD535",
+        "#0092DD"
+      ],
+      "sequential": [
+        "#D7EAE5",
+        "#057E5A",
+        "#08644D"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#057E5A",
+        "positive_or_case": "#FFD535"
+      },
+      "bio_file": "03_同源扩展/contrast.emerald_sunflower/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#D7EAE5"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#FFFBE6"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DBF0FA"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#FFF2B3"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F2F9F7"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#057E5A"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#8A782E"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#F2E4E3"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#057E5A` × `#FFD535`",
+        "assign": "深翡翠绿稳住结构骨架与标题层级，向日葵黄柔化浅底高亮核心突破点，极具高级感。",
+        "bound": "原图双色 #057E5A × #FFD535；向日葵黄细描边已同系深化为琥珀金以通过 W3C AA。"
+      }
+    },
+    {
+      "id": "D09",
+      "bio_id": "contrast.plum_oat",
+      "name": "梅子紫·燕麦灰",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 复古高级",
+      "style": "醇厚梅子紫 × 温雅燕麦灰，低噪高级、端庄有学术厚度",
+      "use": "高规格基金标书、神经/肿瘤/人文医学汇报、社论级数据图",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#6D2348",
+        "#D5D0C4",
+        "#057E5A",
+        "#0092DD",
+        "#E1B839",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#6D2348",
+        "#D5D0C4"
+      ],
+      "diverging": [
+        "#6D2348",
+        "#FAF9F6",
+        "#057E5A"
+      ],
+      "sequential": [
+        "#F5EAF0",
+        "#6D2348",
+        "#6D2348"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#6D2348",
+        "positive_or_case": "#D5D0C4"
+      },
+      "bio_file": "03_同源扩展/contrast.plum_oat/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#F5EAF0"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#F5F3EE"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DCEDE8"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#EDE7DB"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F8F4F6"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#6D2348"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#7B7B7C"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#DBF0FA"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#6D2348` × `#D5D0C4`",
+        "assign": "燕麦灰极浅底承载主体信息块，梅子紫锚定主干标题与核心结论，沉稳耐看极显高级。",
+        "bound": "原图双色 #6D2348 × #D5D0C4；黑白打印灰度层次极佳，标书与汇报双栖首选。"
+      }
+    },
+    {
+      "id": "D10",
+      "bio_id": "contrast.terracotta_mustard",
+      "name": "赤陶红·芥末黄",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 复古高级",
+      "style": "浓郁赤陶红 × 暖调芥末黄，油画级大地暖撞色、质感厚重",
+      "use": "中医药与代谢机制、动物实验干预路线、人文社科与典藏报告",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#8D2F26",
+        "#E1B839",
+        "#057E5A",
+        "#0092DD",
+        "#6D2348",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#8D2F26",
+        "#E1B839"
+      ],
+      "diverging": [
+        "#8D2F26",
+        "#FAF9F6",
+        "#057E5A"
+      ],
+      "sequential": [
+        "#F9ECEA",
+        "#8D2F26",
+        "#8D2F26"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#8D2F26",
+        "positive_or_case": "#E1B839"
+      },
+      "bio_file": "03_同源扩展/contrast.terracotta_mustard/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#F9ECEA"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#FDF8E6"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DCEDE8"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#F9EDC2"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#F9F5F4"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#8D2F26"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#907A32"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#DBF0FA"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#8D2F26` × `#E1B839`",
+        "assign": "浅芥末米底承载流程主体，深赤陶红定结构线与核心焦点，视觉稳重且辨识度极高。",
+        "bound": "原图双色 #8D2F26 × #E1B839；两色均偏暖，需配合浅米白留白避免视觉过热。"
+      }
+    },
+    {
+      "id": "D11",
+      "bio_id": "contrast.brick_linen",
+      "name": "砖红·亚麻米",
+      "family": "contrast",
+      "category_code": "J",
+      "group": "鲜明对比 · 复古高级",
+      "style": "温润砖红 × 素雅亚麻米，克制书卷气、纸面出版质感出众",
+      "use": "顶刊综述与长篇报告、标书技术路线、临床指南与医院工作汇报",
+      "status_code": "approved_contrast",
+      "dark_mode": false,
+      "paper": "#FFFFFF",
+      "tokens": {
+        "text": "#263D49",
+        "secondary_text": "#5A6C78",
+        "paper": "#FFFFFF",
+        "panel": "#FAFAFA",
+        "grid": "#E5E7EB",
+        "axis": "#94A3B8",
+        "neutral_point": "#94A3B8"
+      },
+      "categorical": [
+        "#A33B3A",
+        "#D7C8A2",
+        "#057E5A",
+        "#0092DD",
+        "#6D2348",
+        "#64748B"
+      ],
+      "signature_pair": [
+        "#A33B3A",
+        "#D7C8A2"
+      ],
+      "diverging": [
+        "#A33B3A",
+        "#FAF9F6",
+        "#057E5A"
+      ],
+      "sequential": [
+        "#FAEEEE",
+        "#A33B3A",
+        "#993939"
+      ],
+      "bio_roles": {
+        "negative_or_control": "#A33B3A",
+        "positive_or_case": "#D7C8A2"
+      },
+      "bio_file": "03_同源扩展/contrast.brick_linen/palette.json",
+      "bio_mplstyle": null,
+      "flowchart_roles": [
+        {
+          "role": "阶段标题 / 主色浅底",
+          "hex": "#FAEEEE"
+        },
+        {
+          "role": "主体节点 / 配对浅底",
+          "hex": "#F7F3E9"
+        },
+        {
+          "role": "辅助 / 第二组浅底",
+          "hex": "#DCEDE8"
+        },
+        {
+          "role": "少量重点浅底",
+          "hex": "#EFE7D2"
+        },
+        {
+          "role": "可选分区极浅底",
+          "hex": "#FAF5F5"
+        },
+        {
+          "role": "结构线 / 主色描边",
+          "hex": "#A33B3A"
+        },
+        {
+          "role": "重点描边 / 对比强调",
+          "hex": "#807B6C"
+        },
+        {
+          "role": "第三组浅底",
+          "hex": "#DBF0FA"
+        }
+      ],
+      "notes": {
+        "dir": "原图双主色 `#A33B3A` × `#D7C8A2`",
+        "assign": "亚麻米浅底作纸面温润承托，砖红勾勒主链与唯一强调节点，克制耐看、出版印刷表现极佳。",
+        "bound": "原图双色 #A33B3A × #D7C8A2；相比 D10 更素雅克制，适合文字密度较高的学术版面。"
+      }
+    }
+  ],
+  "mechanism_roles": [
+    {
+      "id": "activate",
+      "role": "激活分子 / 上调产物",
+      "hex": "#C8E6C9",
+      "usage": "浅绿底（正向语义，仍需配箭头与文字）"
+    },
+    {
+      "id": "inhibit",
+      "role": "抑制分子 / 下调产物",
+      "hex": "#FFCDD2",
+      "usage": "浅红底（负向语义，唯一允许的红）"
+    },
+    {
+      "id": "target",
+      "role": "关键靶点 / 核心假设",
+      "hex": "#F8DECC",
+      "usage": "浅橙底（红色只给一个对象的落点）"
+    },
+    {
+      "id": "drug",
+      "role": "药物 / 外源干预",
+      "hex": "#D4D9EC",
+      "usage": "浅靛底（区别于内源分子）"
+    },
+    {
+      "id": "cell",
+      "role": "细胞 / 亚细胞结构",
+      "hex": "#E7EFF6",
+      "usage": "浅蓝底（沿用 P20 主体浅底）"
+    },
+    {
+      "id": "readout",
+      "role": "检测 / 读出指标",
+      "hex": "#FFF2AE",
+      "usage": "浅黄底（读出层通用）"
+    },
+    {
+      "id": "band",
+      "role": "通路名称带 / 分区",
+      "hex": "#F2F2F2",
+      "usage": "浅灰底（不参与角色编码）"
+    }
+  ],
+  "historical_bio_palettes": [
+    {
+      "id": "history.v1.lagoon_coral",
+      "name": "海盐珊瑚（V1）",
+      "family": "history.v1.lagoon_coral",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v1.lagoon_coral/palette.json"
+    },
+    {
+      "id": "history.v1.iris_apricot",
+      "name": "鸢尾杏桃（V1）",
+      "family": "history.v1.iris_apricot",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v1.iris_apricot/palette.json"
+    },
+    {
+      "id": "history.v1.citrus_coast",
+      "name": "青柠海岸（V1）",
+      "family": "history.v1.citrus_coast",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v1.citrus_coast/palette.json"
+    },
+    {
+      "id": "history.v1.peach_berry",
+      "name": "蜜桃莓果（V1）",
+      "family": "history.v1.peach_berry",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v1.peach_berry/palette.json"
+    },
+    {
+      "id": "history.v1.sky_garden",
+      "name": "晴空花园（V1）",
+      "family": "history.v1.sky_garden",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v1.sky_garden/palette.json"
+    },
+    {
+      "id": "history.v1.aurora_jelly",
+      "name": "极光果冻（V1）",
+      "family": "history.v1.aurora_jelly",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v1.aurora_jelly/palette.json"
+    },
+    {
+      "id": "history.v2.sea_glass",
+      "name": "海盐珊瑚（V2）",
+      "family": "history.v2.sea_glass",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v2.sea_glass/palette.json"
+    },
+    {
+      "id": "history.v2.iris_light",
+      "name": "鸢尾杏光（V2）",
+      "family": "history.v2.iris_light",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v2.iris_light/palette.json"
+    },
+    {
+      "id": "history.v2.citrus_grove",
+      "name": "青柠海岸（V2）",
+      "family": "history.v2.citrus_grove",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v2.citrus_grove/palette.json"
+    },
+    {
+      "id": "history.v2.sunset_bloom",
+      "name": "晚霞花园（V2）",
+      "family": "history.v2.sunset_bloom",
+      "status": "历史·偏浅，已退下",
+      "status_code": "historical",
+      "file": "03_历史试色/history.v2.sunset_bloom/palette.json"
+    }
+  ],
+  "pruned_history": {
+    "date": "2026-12-05",
+    "removed_overlapping_ids": [
+      "C07",
+      "C13",
+      "C14",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P26",
+      "P27",
+      "P28",
+      "P29"
+    ],
+    "reason": "精简与 P01-P19 / C01-C16 高度重叠的 8 套灰调旧柔和卡与 3 套同质高纯卡，并纳入 11 套精选鲜明/复古对比撞色 D01-D11。"
+  }
+}
