@@ -1,0 +1,38 @@
+{
+  "version": "1.1.0",
+  "platform": "Windows 11 x64",
+  "tests": {
+    "local_suite_passed": 92,
+    "download_and_setup_fixture_tests": 67,
+    "gui_fixture_tests": 14,
+    "core_and_paths_tests": 11,
+    "official_hf_metadata": "19 files; revision b639846504cd82058351bd2db65da17c4a848b6c",
+    "official_small_download": "config.json, 2898 bytes, verified Git blob digest",
+    "full_model_download_repeated": false
+  },
+  "executable_gui_validation": {
+    "launched_by_exe": true,
+    "startup_scan_found_local_runtime_via_junctions": true,
+    "real_image_selected_through_native_file_dialog": true,
+    "conversion_started_through_gui_button": true,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "xml_valid": true,
+    "text_nodes": 15,
+    "svg_size_bytes": 5030,
+    "viewBox": "0.00 182.50 1024.00 658.50",
+    "comparison_dimensions": [2004, 719],
+    "result_preview_displayed": true,
+    "fresh_location_routes_to_download_page": true,
+    "no_automatic_model_download": true
+  },
+  "network_failure_coverage": [
+    "connection reset and short reads",
+    "timeout, 429 and 503 retry",
+    "Range ignored or invalid",
+    "ETag changed",
+    "HTTP 416 completion or restart",
+    "SHA256 and Git blob checksum mismatch",
+    "pause and resume in another process",
+    "retry exhaustion preserves checkpoint"
+  ]
+}
