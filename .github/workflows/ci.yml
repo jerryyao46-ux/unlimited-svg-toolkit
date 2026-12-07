@@ -17,7 +17,14 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -r requirements-dev.txt
-      - run: python -m pytest -q
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a python -m pytest -q
+        env:
+          PYTHONUTF8: "1"
+      - if: runner.os == 'Windows'
+        run: python -m pytest -q
+        env:
+          PYTHONUTF8: "1"
 
   build-exe:
     if: github.event_name == 'push'
@@ -28,7 +35,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: powershell -ExecutionPolicy Bypass -File build_exe.ps1
+      - run: .\dist\UnlimitedSVG-CLI.exe --version
       - uses: actions/upload-artifact@v4
         with:
           name: UnlimitedSVG-windows
-          path: dist/UnlimitedSVG.exe
+          path: |
+            dist/UnlimitedSVG.exe
+            dist/UnlimitedSVG-CLI.exe

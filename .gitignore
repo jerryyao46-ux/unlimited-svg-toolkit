@@ -9,3 +9,8 @@ runtime/
 mechanism_assets/
 unlimited_svg_config.json
 *.spec
+mirror_head.bin
+RELEASE_NOTES.md
+validation/local/
+ai_svg/tools/
+*.egg-info/

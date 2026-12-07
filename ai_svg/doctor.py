@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -37,6 +38,7 @@ def _probe_gpu() -> dict[str, Any]:
             encoding="utf-8",
             errors="replace",
             timeout=5,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         ).strip()
         if out:
             first = out.splitlines()[0].split(",")
@@ -58,15 +60,76 @@ def _probe_tcp(host: str, port: int, timeout: float = 0.5) -> bool:
         return False
 
 
-def run_doctor() -> dict[str, Any]:
-    asset_root = resolve_asset_root()
+def inspect_model(model_dir: Path) -> tuple[bool, str]:
+    """Inspect local file structure, including complete safetensors payload boundaries."""
+    try:
+        config = json.loads((model_dir / "config.json").read_text(encoding="utf-8"))
+        if not isinstance(config, dict):
+            return False, "config.json 格式不正确"
+        for filename in ("tokenizer.json", "tokenizer_config.json"):
+            if not (model_dir / filename).is_file():
+                return False, f"缺少 {filename}"
+        for mapping in config.get("auto_map", {}).values():
+            entries = mapping if isinstance(mapping, list) else [mapping]
+            for entry in entries:
+                if isinstance(entry, str):
+                    module = entry.split("--")[-1].split(".")[0]
+                    if not (model_dir / (module + ".py")).is_file():
+                        return False, f"缺少模型代码 {module}.py"
+        files = sorted(model_dir.glob("*.safetensors"))
+        index_path = model_dir / "model.safetensors.index.json"
+        if index_path.is_file():
+            index = json.loads(index_path.read_text(encoding="utf-8"))
+            shards = set(index.get("weight_map", {}).values())
+            if not shards or any(not (model_dir / name).is_file() for name in shards):
+                return False, "权重分片不完整"
+            files = [model_dir / name for name in sorted(shards)]
+        if not files:
+            return False, "尚未下载模型权重"
+        for weight in files:
+            with weight.open("rb") as fh:
+                head = fh.read(8)
+                if len(head) != 8:
+                    return False, "权重下载未完成"
+                header_size = struct.unpack("<Q", head)[0]
+                if not 2 <= header_size <= 100_000_000:
+                    return False, "权重头格式不正确"
+                metadata = json.loads(fh.read(header_size))
+            offsets = [v["data_offsets"][1] for k, v in metadata.items() if k != "__metadata__"]
+            if not offsets or 8 + header_size + max(offsets) != weight.stat().st_size:
+                return False, "权重文件大小不完整"
+        return True, "模型文件完整"
+    except (OSError, ValueError, KeyError, TypeError, struct.error) as exc:
+        return False, f"模型尚未就绪: {str(exc)[:160]}"
+
+
+def inspect_runtime(venv_python: Path, deep: bool) -> tuple[bool, str]:
+    if not venv_python.is_file():
+        return False, "尚未安装 Python 推理环境"
+    if not deep:
+        # Lightweight callers only check installation paths; GUI also runs import checks.
+        return True, "环境存在（启动扫描将检查依赖）"
+    code = "import torch, transformers, safetensors, PIL, einops, addict, easydict, accelerate; print(torch.__version__, transformers.__version__)"
+    try:
+        result = subprocess.run([str(venv_python), "-c", code], capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", timeout=60,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if result.returncode == 0:
+            return True, result.stdout.strip()
+        return False, "依赖待修复: " + result.stderr.strip()[-240:]
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return False, "环境检查失败: " + str(exc)[:160]
+
+
+def run_doctor(asset_root: Path | str | None = None, deep: bool = False) -> dict[str, Any]:
+    asset_root = Path(asset_root).expanduser().absolute() if asset_root else resolve_asset_root()
     venv_py = asset_root / ".venv-svg-hf" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     model_dir = asset_root / "model"
-    has_weights = model_dir.is_dir() and any(model_dir.glob("*.safetensors"))
-    has_venv = venv_py.is_file()
+    has_weights, model_detail = inspect_model(model_dir)
+    has_venv, runtime_detail = inspect_runtime(venv_py, deep)
     gpu = _probe_gpu()
     vllm_up = _probe_tcp("127.0.0.1", 10000)
-    has_vtracer = bool(shutil.which("vtracer"))
+    has_vtracer = False
     if not has_vtracer:
         try:
             import importlib.util
@@ -76,7 +139,7 @@ def run_doctor() -> dict[str, Any]:
 
     ds_ok = paths.resource_path("palettes/registry.json").is_file()
     mech_root = paths.resolve_mechanism_root()
-    mech_ok = mech_root.is_dir() or bool(mech_root.parent)
+    mech_ok = mech_root.is_dir()
 
     recommended = (
         "vllm" if vllm_up
@@ -95,6 +158,11 @@ def run_doctor() -> dict[str, Any]:
         "venv_ready": has_venv,
         "model_dir": str(model_dir),
         "weights_ready": has_weights,
+        "model_ready": has_weights,
+        "model_detail": model_detail,
+        "runtime_ready": has_venv,
+        "runtime_detail": runtime_detail,
+        "local_assets_ready": has_weights and has_venv,
         "vllm_localhost_10000": vllm_up,
         "vtracer_available": has_vtracer,
         "shared_design_system_linked": ds_ok,

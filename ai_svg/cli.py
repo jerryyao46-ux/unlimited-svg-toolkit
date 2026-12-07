@@ -15,9 +15,11 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
+import threading
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -146,6 +148,7 @@ def infer_via_hf_venv(
     model_dir: Path,
     temperature: float,
     max_tokens: int,
+    cancel_event: threading.Event | None = None,
 ) -> str:
     """在独立隔离环境 (.venv-svg-hf) 中执行本地 BF16 Transformers 推理，彻底避免污染系统 Python。"""
     with tempfile.TemporaryDirectory() as td:
@@ -170,18 +173,47 @@ def infer_via_hf_venv(
         )
         env = os.environ.copy()
         env.setdefault("PYTHONUTF8", "1")
-        proc = subprocess.run(
+        # Keep dynamic-model modules and framework caches with the chosen assets.
+        cache_root = model_dir.parent
+        env["HF_HOME"] = str(cache_root / ".hf-cache")
+        env["HF_MODULES_CACHE"] = str(cache_root / ".hf-cache" / "modules")
+        env["TORCH_HOME"] = str(cache_root / ".torch-cache")
+        env["PYTHONNOUSERSITE"] = "1"
+        for key in ("PYTHONHOME", "PYTHONPATH"):
+            env.pop(key, None)
+        proc = subprocess.Popen(
             [str(venv_python), str(worker_py), str(cfg_json)],
             env=env,
-            capture_output=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
             text=True,
             encoding="utf-8",
             errors="replace",
-            timeout=1800,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
+        started = time.monotonic()
+        try:
+            while True:
+                if cancel_event and cancel_event.is_set():
+                    raise InterruptedError("转换已取消。")
+                if time.monotonic() - started > 1800:
+                    raise TimeoutError("模型推理超过 30 分钟，请减少图像复杂度或输出长度后重试。")
+                try:
+                    stdout, stderr = proc.communicate(timeout=0.25)
+                    break
+                except subprocess.TimeoutExpired:
+                    continue
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.communicate(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.communicate()
         if proc.returncode != 0 or not raw_out.is_file():
             raise RuntimeError(
-                f"Unlimited-SVG 本地 HF 推理失败 (rc={proc.returncode}):\nSTDOUT:\n{proc.stdout[-2000:]}\nSTDERR:\n{proc.stderr[-2000:]}"
+                f"Unlimited-SVG 本地 HF 推理失败 (rc={proc.returncode}):\nSTDOUT:\n{stdout[-2000:]}\nSTDERR:\n{stderr[-2000:]}"
             )
         return raw_out.read_text(encoding="utf-8")
 
@@ -203,15 +235,35 @@ def infer_via_vtracer(input_path: Path, out_svg: Path) -> str:
     return out_svg.read_text(encoding="utf-8")
 
 
-def main() -> int:
-    if "--doctor" in sys.argv:
-        print(json.dumps(doc.run_doctor(), ensure_ascii=False, indent=2))
+def main(argv: list[str] | None = None, *, progress: Callable[[dict], None] | None = None,
+         cancel_event: threading.Event | None = None) -> int:
+    def notify(phase: str, message: str, **details: Any) -> None:
+        if cancel_event and cancel_event.is_set():
+            raise InterruptedError("转换已取消。")
+        if progress:
+            progress({"phase": phase, "message": message, **details})
+
+    arg_list = list(argv) if argv is not None else sys.argv[1:]
+    if "--setup" in arg_list:
+        try:
+            from .setup_runtime import main as setup_main
+        except ImportError:  # direct script execution
+            from setup_runtime import main as setup_main  # type: ignore
+        return setup_main(arg_list[arg_list.index("--setup") + 1 :], progress=progress, cancel_event=cancel_event)
+
+    if "--doctor" in arg_list:
+        health_parser = argparse.ArgumentParser(description="检查本地模型、运行环境与 GPU")
+        health_parser.add_argument("--doctor", action="store_true")
+        health_parser.add_argument("--asset-root", type=Path, default=None)
+        health_parser.add_argument("--deep", action="store_true", help="验证隔离环境的实际依赖导入")
+        health_args = health_parser.parse_args(arg_list)
+        print(json.dumps(doc.run_doctor(health_args.asset_root, deep=health_args.deep), ensure_ascii=False, indent=2))
         return 0
-    if "--version" in sys.argv:
+    if "--version" in arg_list:
         try:
             from . import __version__
         except ImportError:
-            __version__ = "1.0.0"
+            __version__ = "1.1.0"
 
         print(f"UnlimitedSVG Toolkit {__version__}")
         return 0
@@ -232,40 +284,50 @@ def main() -> int:
     parser.add_argument("--export-mechanism-asset", default=None, help="可选：同时导出到便携素材目录 mechanism_assets/ai_vectorized/<名称>.svg")
     parser.add_argument("--save-raw", type=Path, default=None, help="可选：保存模型原始文本输出用于排查")
     parser.add_argument("--json", action="store_true", help="以 JSON 格式输出结构化质检回执")
-    args = parser.parse_args()
+    parser.add_argument("--asset-root", type=Path, default=None, help="指定模型与推理环境目录")
+    args = parser.parse_args(arg_list)
 
     if not args.input_image.is_file():
         raise SystemExit(f"[ERR] 找不到输入图片: {args.input_image}")
+    if args.input_image.resolve() == args.output.resolve():
+        raise ValueError("输出路径应与输入图片不同。")
+    if args.max_tokens <= 0 or (args.temperature is not None and not 0 <= args.temperature <= 2):
+        raise ValueError("输出长度必须大于 0；温度必须在 0–2 之间。")
 
     temp = args.temperature if args.temperature is not None else (0.0 if args.mode == "diagram" else 0.55)
-    env_info = doc.run_doctor()
+    notify("scan", "正在检查运行环境")
+    env_info = doc.run_doctor(asset_root=args.asset_root)
     backend = env_info["recommended_backend"] if args.backend == "auto" else args.backend
     if backend == "setup-required":
         raise SystemExit(
-            "[ERR] 尚未检测到可用的 Unlimited-SVG 推理后端。请先运行:\n"
-            "  powershell -ExecutionPolicy Bypass -File scripts/setup_runtime.ps1\n"
+            "[ERR] 尚未检测到可用的 Unlimited-SVG 推理后端。请打开图形界面的模型与下载页，或运行:\n"
+            "  UnlimitedSVG-CLI.exe --setup\n"
             "或指定 --backend remote --api-base <端点URL>"
         )
 
     with tempfile.TemporaryDirectory() as td:
         td_p = Path(td)
         prep_png = td_p / "input_2048.png"
+        notify("prepare", "正在预处理图片 · 2048 × 2048")
         prep_meta = post.prepare_canvas_2048(args.input_image, prep_png, canvas_size=2048)
 
         if backend == "hf":
             if not env_info["venv_ready"] or not env_info["weights_ready"]:
                 raise SystemExit(
-                    "[ERR] HF 后端尚未就绪。请运行 scripts/setup_runtime.ps1，"
+                    "[ERR] HF 后端尚未就绪。请在模型与下载页准备运行时，"
                     "或设置 UNLIMITED_SVG_ROOT 指向已有 Unlimited-SVG 运行时。"
                 )
+            notify("inference", "模型正在重绘 · 复杂图片可能需要数分钟")
             raw_text = infer_via_hf_venv(
                 prep_png,
                 venv_python=Path(env_info["venv_python"]),
                 model_dir=Path(env_info["model_dir"]),
                 temperature=temp,
                 max_tokens=args.max_tokens,
+                cancel_event=cancel_event,
             )
         elif backend in ("vllm", "remote"):
+            notify("inference", "正在请求远程模型")
             raw_text = infer_via_openai_api(
                 prep_png,
                 api_base=args.api_base,
@@ -283,6 +345,7 @@ def main() -> int:
         args.save_raw.parent.mkdir(parents=True, exist_ok=True)
         args.save_raw.write_text(raw_text, encoding="utf-8")
 
+    notify("clean", "正在修复 SVG、裁剪灰边和规范字体")
     svg_text, repaired = post.extract_and_repair_svg(raw_text)
     crop_box = None if (args.no_crop_pad or backend == "vtracer") else prep_meta["crop_box"]
     svg_clean, metrics = post.clean_and_normalize_svg(svg_text, crop_box=crop_box)
@@ -300,6 +363,7 @@ def main() -> int:
 
     cmp_path = None
     if args.compare_png:
+        notify("preview", "正在生成对比预览")
         cmp_path = str(post.render_comparison_png(args.input_image, args.output, args.compare_png))
 
     receipt: dict[str, Any] = {
@@ -329,6 +393,8 @@ def main() -> int:
             print(f"     并排验收图: {cmp_path}")
         if mech_export_path:
             print(f"     机制图素材入库: {mech_export_path}")
+    notify("complete", "转换完成", output=str(args.output.resolve()),
+           comparison=str(args.compare_png.resolve()) if args.compare_png else None, metrics=metrics)
     return 0
 
 
