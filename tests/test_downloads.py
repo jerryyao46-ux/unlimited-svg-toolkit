@@ -9,6 +9,7 @@ import struct
 import subprocess
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -23,6 +24,10 @@ DIGEST = hashlib.sha256(PAYLOAD).hexdigest()
 @contextlib.contextmanager
 def server(*behaviors, payload=PAYLOAD):
     calls = []
+    # Hold a stalled response until a second HTTP request actually arrives.
+    # A fixed sleep can elapse while Windows is still flushing checkpoint
+    # metadata, so the client may never observe a socket timeout at all.
+    release_stall = threading.Event()
 
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
@@ -32,6 +37,8 @@ def server(*behaviors, payload=PAYLOAD):
 
         def do_GET(self):
             calls.append(dict(self.headers))
+            if len(calls) > 1:
+                release_stall.set()
             behavior = behaviors[min(len(calls) - 1, len(behaviors) - 1)] if behaviors else "normal"
             start = int(self.headers.get("Range", "bytes=0-").split("=")[1].split("-")[0])
             tag = '"v2"' if behavior == "changed" else '"v1"'
@@ -70,7 +77,10 @@ def server(*behaviors, payload=PAYLOAD):
                 if behavior == "stall":
                     self.wfile.write(body[:4096])
                     self.wfile.flush()
-                    threading.Event().wait(0.2)
+                    if not release_stall.wait(timeout=15):
+                        # Bounded test-fixture cleanup, not a success path.
+                        self.close_connection = True
+                        return
                     body = body[4096:]
                 self.wfile.write(body)
                 self.wfile.flush()
@@ -92,6 +102,7 @@ def server(*behaviors, payload=PAYLOAD):
     try:
         yield f"http://127.0.0.1:{httpd.server_port}/model.bin", calls
     finally:
+        release_stall.set()
         httpd.shutdown()
         httpd.server_close()
         thread.join(timeout=2)
@@ -307,8 +318,30 @@ def test_pause_before_network_leaves_destination_untouched(tmp_path):
     assert not calls
 
 
-@pytest.mark.parametrize("behavior", ["reset", "stall"])
-def test_connection_reset_or_read_timeout_retries_retained_range(tmp_path, behavior):
+@pytest.mark.parametrize(("behavior", "slow_checkpoint"), [
+    pytest.param("reset", False, id="reset"),
+    pytest.param("stall", False, id="stall"),
+    pytest.param("stall", True, id="stall_slow_checkpoint"),
+])
+def test_connection_reset_or_read_timeout_retries_retained_range(tmp_path, monkeypatch, behavior, slow_checkpoint):
+    if slow_checkpoint:
+        from ai_svg import downloads
+        original_write = downloads._atomic_json
+        first = True
+
+        def delayed_checkpoint(*args, **kwargs):
+            nonlocal first
+            original_write(*args, **kwargs)
+            if first:
+                first = False
+                # Deliberately exceed the OLD fixture's 0.2-second stall before
+                # the client starts reading. The new handshake must still force
+                # an actual read timeout and Range retry regardless of this delay.
+                time.sleep(0.35)
+
+        monkeypatch.setattr(downloads, "_atomic_json", delayed_checkpoint)
+
+    events = []
     with server(behavior, "normal") as (url, calls):
         target = tmp_path / "weight"
         # RST may discard bytes already queued in the OS; a previous durable
@@ -316,7 +349,14 @@ def test_connection_reset_or_read_timeout_retries_retained_range(tmp_path, behav
         if behavior == "reset":
             seed(target, url, PAYLOAD[:123])
         download_file(url, target, expected_size=len(PAYLOAD), expected_sha256=DIGEST,
-                      timeout=0.05, backoff=0)
+                      timeout=1.0, backoff=0, progress=events.append)
     assert target.read_bytes() == PAYLOAD
     assert len(calls) == 2
     assert "Range" in calls[1]
+    assert int(calls[1]["Range"].split("=")[1][:-1]) > 0
+    assert calls[1]["If-Range"] == '"v1"'
+    retries = [event for event in events if event["phase"] == "retry"]
+    assert len(retries) == 1
+    assert retries[0]["retry"] == 1
+    if behavior == "stall":
+        assert "timed out" in retries[0]["message"].lower()

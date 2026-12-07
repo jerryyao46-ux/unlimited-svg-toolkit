@@ -26,6 +26,17 @@ jobs:
         run: python -m pytest -q
         env:
           PYTHONUTF8: "1"
+      - name: Stress timeout and reconnect regression
+        if: runner.os == 'Windows' && matrix.python == '3.12'
+        shell: pwsh
+        run: |
+          for ($iteration = 1; $iteration -le 5; $iteration++) {
+            Write-Host "Network regression iteration $iteration / 5"
+            python -m pytest tests/test_downloads.py -q -k connection_reset_or_read_timeout_retries_retained_range
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+        env:
+          PYTHONUTF8: "1"
 
   build-exe:
     if: github.event_name == 'push'
